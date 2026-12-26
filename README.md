@@ -1,5 +1,6 @@
 # KeyShot Studio AI Shots Prompt Assistant
 
+[![skills.sh](https://skills.sh/b/donaldtuttle/KeyShot-Studio-AI-Shots-Prompt-Assistant)](https://skills.sh/donaldtuttle/keyshot-studio-ai-shots-prompt-assistant)
 [![skills.sh — Install](https://img.shields.io/badge/skills.sh-Install-222222)](#install-with-skillssh)
 
 Turn a product brief into concise English text to paste into KeyShot AI Shots. Version 3 uses a single prose prompt by default. It works without credentials and has no live connection to your scene.
