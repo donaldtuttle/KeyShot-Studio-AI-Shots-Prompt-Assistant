@@ -9,6 +9,16 @@ Help KeyShot users author optimized AI prompts for the Restyle, Imagine, and Bac
 
 ---
 
+## Install the agent skill with skills.sh
+
+From your agent project directory, run:
+
+```sh
+npx skills add https://github.com/donaldtuttle/KeyShot-Studio-AI-Shots-Prompt-Assistant/tree/main/skills/keyshot-ai-shots-prompt-assistant --skill keyshot-ai-shots-prompt-assistant
+```
+
+Installs the portable text-prompt workflow adapted from the published v2.0 guides, including bundled mode templates. It is not the private plugin or a rendering engine; the documented behavior targets KeyShot Studio 2026.1.
+
 ## 🎯 What This Assistant Does
 
 This GPT is designed to support 3D designers, creative leads, and product teams in authoring **clean, targeted, and imaginative prompts** for KeyShot’s integrated AI tools. It turns vague ideas into production-ready directions, with built-in knowledge of:
