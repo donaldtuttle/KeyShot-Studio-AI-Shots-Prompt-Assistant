@@ -1,3 +1,9 @@
+## 3.0.0 — 2026-12-26
+
+- Use concise prose prompts, Product and Scene focus, and on-demand v3 references.
+- Generate standalone, OpenAI and Claude Code distributions from one skill folder.
+- Preserve earlier guides for historical reference.
+
 ## 📑 CHANGELOG.txt
 
 ---
