@@ -1,5 +1,13 @@
 {
   "skills": {
+    "artifexia3d": {
+      "commit": "0a026a3cb0197924380d88fd4465a8db3b0b963d",
+      "computedHash": "e99679ec35d81ff1afe846c38648bf7e7119b2c5a6f46e22e9042af57c9a5d48",
+      "installMode": "copy",
+      "skillPath": "skills/artifexia3d/SKILL.md",
+      "source": "donaldtuttle/artifexia3d",
+      "sourceType": "github"
+    },
     "export-viewer": {
       "commit": "9d46abd1019d9801ded99e4d5b05fb355d3d827b",
       "computedHash": "6126999b7f5a568529e96758b303d823b3d94c534b9c4d93444121a01a2a4f30",
