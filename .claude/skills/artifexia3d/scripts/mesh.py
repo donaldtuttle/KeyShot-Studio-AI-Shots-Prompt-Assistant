@@ -3,6 +3,7 @@
 import io, json, struct
 import numpy as np
 from PIL import Image
+import recipe
 from files import new_file
 
 
@@ -27,8 +28,11 @@ def swatch(maps, relief, width, steps):
     return grid(x * width, y * width * h / w, (z - 0.5) * relief)
 
 
-def export(path, mesh, maps=None, vertex=False, extensions=(), up=2):
-    """Write a mesh. Default vertex colors follow the height on axis `up`."""
+def export(path, mesh, maps=None, vertex=False, extensions=(), up=2, step=None):
+    """Write a mesh. Default vertex colors follow the height on axis `up`.
+
+    `step` describes the run that made it. A GLB keeps it for remake.py.
+    """
     pos, faces, uv = mesh
     if not np.isfinite(pos).all():
         raise ValueError("Invalid geometry")
@@ -190,6 +194,8 @@ def export(path, mesh, maps=None, vertex=False, extensions=(), up=2):
             )
     data.extend(bytes(-len(data) % 4))
     doc["buffers"] = [{"byteLength": len(data)}]
+    if step:
+        recipe.stamp(doc, data, [step])
     raw = json.dumps(doc, allow_nan=False).encode()
     raw += b" " * (-len(raw) % 4)
     with new_file(path) as f:

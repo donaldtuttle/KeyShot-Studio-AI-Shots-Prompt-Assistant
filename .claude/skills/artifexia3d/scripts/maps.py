@@ -7,6 +7,7 @@ from zipfile import ZipFile
 import numpy as np
 from scipy import ndimage as nd
 from PIL import Image, ImageDraw, ImageOps
+import recipe
 from files import require_8_bit
 from mesh import export, swatch
 
@@ -48,7 +49,7 @@ def preview(im, width, height):
     return im.resize((width, height), Image.Resampling.BICUBIC)
 
 
-def run(p):
+def options(p):
     p.add_argument("source", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--workflow", choices=["core", "openpbr"], default="core")
@@ -74,7 +75,11 @@ def run(p):
         "--layers", nargs="+", choices=["coat", "sheen", "aniso", "emission"]
     )
     p.add_argument("--emit-above", type=int, choices=range(256), metavar="0..255")
-    a = p.parse_args()
+
+
+def run(p, argv=None):
+    options(p)
+    a = p.parse_args(argv)
     if a.out.exists() or a.out.is_symlink():
         p.error("Use a new output directory")
     presets = {
@@ -212,10 +217,23 @@ def run(p):
                 z.write(out / "repeat.png", "repeat.png")
             if a.glb or a.obj:
                 mesh = swatch(maps, a.relief_mm / 1000, a.width_mm / 1000, a.steps)
+                names = ["glb", "width_mm", "relief_mm", "steps", "invert"]
+                if a.glb == "pbr":
+                    names += ["wrap", "detail", "strength", "roughness", "layers"]
+                    names += ["material"] * (not a.metal_mask)
+                    names += ["emit_above"] * ("emission" in (a.layers or ()))
+                step = recipe.step(
+                    "maps", p, a, names,
+                    source=recipe.note(a.source, recipe.pixels(rgba)),
+                    height=a.height and recipe.note(a.height),
+                    metal_mask=a.glb == "pbr" and a.metal_mask and recipe.note(a.metal_mask),
+                )
                 for suffix, enabled in [(".glb", a.glb), (".obj", a.obj)]:
                     if enabled:
                         model = out / (stem + suffix)
-                        export(model, mesh, maps, a.glb == "vertex", a.layers or ())
+                        export(
+                            model, mesh, maps, a.glb == "vertex", a.layers or (), 2, step
+                        )
                         z.write(model, model.name)
             grid.save(out / "preview.png")
             z.write(out / "preview.png", "preview.png")
@@ -223,10 +241,10 @@ def run(p):
     print(vars(a), "selected kernel:", detail, "size:", rgb.size)
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     try:
-        run(p)
+        run(p, argv)
     except (OSError, ValueError, Image.DecompressionBombError) as exc:
         p.error(str(exc))
     except NotImplementedError as exc:

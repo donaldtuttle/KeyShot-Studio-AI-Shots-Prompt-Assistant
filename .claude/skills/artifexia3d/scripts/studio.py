@@ -8,6 +8,7 @@ import numpy as np
 from scipy import ndimage as nd
 from scipy.io import wavfile
 from PIL import Image
+import recipe
 from files import new_file
 from mesh import grid, export
 from radiance import write_hdr as rgbe
@@ -165,7 +166,7 @@ def lighting(width, angle, exposure):
     return frame * 2.0**exposure
 
 
-def run(p):
+def options(p):
     p.add_argument(
         "kind",
         choices=["weave", "marble", "noise", "torus", "cymatics", "fractal", "studio"],
@@ -189,7 +190,11 @@ def run(p):
     p.add_argument("--wav", type=Path, help="Recording that shapes the torus")
     p.add_argument("--rotate", type=float, default=0, help="Studio light turn in degrees")
     p.add_argument("--ev", type=float, default=0, help="Studio light exposure in stops")
-    a = p.parse_args()
+
+
+def run(p, argv=None):
+    options(p)
+    a = p.parse_args(argv)
     out = a.output
     if out.exists() or out.is_symlink() or (a.wav and a.kind != "torus"):
         p.error("Choose a fresh path and use WAV only with torus")
@@ -223,17 +228,20 @@ def run(p):
         with new_file(out) as f:
             image.save(f, format="PNG")
     else:
-        n = a.size or 128
+        n = a.size = a.size or 128
         if not 16 <= n <= 512 or not a.distance >= 0:
             p.error("Choose 16..512 samples and nonnegative distance")
         mesh = shape(a.kind, n, a.seed, a.distance, a.phase, a.wav)
-        export(out, mesh, up=2 if a.kind == "torus" else 1)
+        names = ["kind", "size", "distance"]
+        names += ["seed"] * (a.kind == "fractal") + ["phase"] * (not a.wav)
+        step = recipe.step("studio", p, a, names, wav=a.wav and recipe.note(a.wav))
+        export(out, mesh, up=2 if a.kind == "torus" else 1, step=step)
 
 
-def main():
+def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     try:
-        run(p)
+        run(p, argv)
     except (OSError, ValueError) as exc:
         p.error(str(exc))
     except MemoryError:

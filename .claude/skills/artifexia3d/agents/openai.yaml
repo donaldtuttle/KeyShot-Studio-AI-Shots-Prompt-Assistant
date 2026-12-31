@@ -1,4 +1,4 @@
 interface:
   display_name: "ArtIfexia3D"
-  short_description: "Build PBR materials, meshes, HDRIs and matched backplates"
+  short_description: "Build editable GLBs, PBR materials, light rigs and motion"
   default_prompt: "Use $artifexia3d to turn my swatch into a textured GLB and create a matching HDR studio light rig."

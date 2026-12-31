@@ -1,8 +1,8 @@
 {
   "skills": {
     "artifexia3d": {
-      "commit": "0a026a3cb0197924380d88fd4465a8db3b0b963d",
-      "computedHash": "e99679ec35d81ff1afe846c38648bf7e7119b2c5a6f46e22e9042af57c9a5d48",
+      "commit": "d7b1177774a42d52dcb54d4a66390356ab34e255",
+      "computedHash": "1eeabaaef97e239041a9ff72e3acfac8fa2690853848277402da5e1cf95e516b",
       "installMode": "copy",
       "skillPath": "skills/artifexia3d/SKILL.md",
       "source": "donaldtuttle/artifexia3d",
