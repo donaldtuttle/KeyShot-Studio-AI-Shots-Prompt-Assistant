@@ -1,0 +1,13 @@
+{
+  "skills": {
+    "export-viewer": {
+      "commit": "9d46abd1019d9801ded99e4d5b05fb355d3d827b",
+      "computedHash": "6126999b7f5a568529e96758b303d823b3d94c534b9c4d93444121a01a2a4f30",
+      "installMode": "copy",
+      "skillPath": "skills/export-viewer/SKILL.md",
+      "source": "donaldtuttle/Export-Viewer-Web",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
